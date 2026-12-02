@@ -54,6 +54,8 @@ public class I18NEverywhere : IMod
 
     private static int _settingVersion;
 
+    private const string HarmonyId = "Nptr.I18nEverywhere";
+
     /// <summary>
     /// Actual locale loading is deferred to <see cref="InitWhenGameAvailable"/>.
     /// </summary>
@@ -75,7 +77,7 @@ public class I18NEverywhere : IMod
         // Patch LocalizationDictionary.TryGetValue to intercept every key lookup
         // and redirect to our dictionaries before falling through to the game's own data.
         Logger.Info("Apply harmony patching...");
-        Harmony harmony = new("Nptr.I18nEverywhere");
+        Harmony harmony = new(HarmonyId);
         MethodInfo originalMethod =
             typeof(LocalizationDictionary).GetMethod("TryGetValue", BindingFlags.Public | BindingFlags.Instance);
         MethodInfo prefix =
@@ -694,6 +696,9 @@ public class I18NEverywhere : IMod
 
     public void OnDispose()
     {
+        // Remove the TryGetValue prefix before Setting goes null: the prefix reads Setting on every lookup.
+        new Harmony(HarmonyId).UnpatchAll(HarmonyId);
+
         if (Setting != null)
         {
             Setting.UnregisterInOptionsUI();
