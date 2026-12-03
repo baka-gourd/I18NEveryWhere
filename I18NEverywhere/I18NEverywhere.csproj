@@ -2,7 +2,10 @@
 
   <PropertyGroup>
     <BuildCounterFile>$(MSBuildProjectDirectory)\build.counter</BuildCounterFile>
-    <BaseVersion>1.5.0</BaseVersion>
+    <BaseVersion>1.5.3</BaseVersion>
+
+    <!-- Avoid traversing pnpm's symlinked dependency tree when SDK default items expand globs. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);Localization\node_modules\**</DefaultItemExcludes>
   </PropertyGroup>
 
   <!--<Target Name="PreBuild" BeforeTargets="PreBuildEvent">
@@ -36,6 +39,10 @@
   <!--Imports must be after PropertyGroup block-->
   <Import Project="$([System.Environment]::GetEnvironmentVariable('CSII_TOOLPATH', 'EnvironmentVariableTarget.User'))\Mod.props" />
   <Import Project="$([System.Environment]::GetEnvironmentVariable('CSII_TOOLPATH', 'EnvironmentVariableTarget.User'))\Mod.targets" />
+
+  <PropertyGroup>
+    <LangVersion>13</LangVersion>
+  </PropertyGroup>
 
   <ItemGroup>
     <Reference Include="Colossal.AssetPipeline">

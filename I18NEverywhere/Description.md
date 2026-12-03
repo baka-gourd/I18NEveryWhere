@@ -66,9 +66,10 @@ Paratransz:
 
 Github:
 
+- de-DE: github-actions[bot]
 - en-US: TwotoolusFLY LSh.st, baka-gourd
 - es-ES: baka-gourd, elGendo87, github-actions[bot]
-- fr-FR: Dimitri, baka-gourd
+- fr-FR: Dimitri, baka-gourd, github-actions[bot]
 - ja-JP: baka-gourd, github-actions[bot]
 - ko-KR: TwotoolusFLY LSh.st, baka-gourd, github-actions[bot]
 - ru-RU: baka-gourd, github-actions[bot]
